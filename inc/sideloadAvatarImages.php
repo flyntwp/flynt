@@ -14,18 +14,18 @@ add_filter('get_avatar_url', function (string $url): string {
         return $url;
     }
 
-    // On cache hits, use Timber's active uploads directory instead of the homepage URL.
-    $useUploadsUrl = static function (string $localUrl): string {
+    // On cache hits, rebuild the URL from the cached file path, not a potentially rewritten URL.
+    $useUploadsUrl = static function () use ($url): string {
+        $localFile = ImageHelper::get_sideloaded_file_loc($url);
         $uploads = wp_get_upload_dir();
-        $filename = wp_basename((string) wp_parse_url($localUrl, PHP_URL_PATH));
 
-        return trailingslashit($uploads['url']) . $filename;
+        return trailingslashit($uploads['url']) . wp_basename($localFile);
     };
 
-    add_filter('timber/url_helper/file_system_to_url', $useUploadsUrl);
+    add_filter('timber/url_helper/file_system_to_url', $useUploadsUrl, PHP_INT_MAX);
     try {
         return ImageHelper::sideload_image($url);
     } finally {
-        remove_filter('timber/url_helper/file_system_to_url', $useUploadsUrl);
+        remove_filter('timber/url_helper/file_system_to_url', $useUploadsUrl, PHP_INT_MAX);
     }
 }, 10, 1);
