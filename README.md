@@ -11,9 +11,12 @@
 ## Dependencies
 
 * [WordPress](https://wordpress.org/) >= 6.1
+* [PHP](https://www.php.net/) >= 8.3 with `ext-xmlreader`
 * [Node](https://nodejs.org/en/) = 20
 * [Composer](https://getcomposer.org/download/) >= 2.4
 * [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) >= 6.0
+
+If your site also installs Timber through its root Composer project (for example, in Bedrock), use Timber 2.6 or newer there too.
 
 ## Install
 
