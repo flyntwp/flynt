@@ -11,7 +11,7 @@
 ## Dependencies
 
 * [WordPress](https://wordpress.org/) >= 6.1
-* [PHP](https://www.php.net/) >= 8.3 with `ext-xmlreader`
+* [PHP](https://www.php.net/) >= 8.3
 * [Node](https://nodejs.org/en/) = 20
 * [Composer](https://getcomposer.org/download/) >= 2.4
 * [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) >= 6.0
