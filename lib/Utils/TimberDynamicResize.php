@@ -224,6 +224,9 @@ class TimberDynamicResize
             $resize = new Resize($w, $h, $crop);
             if (URLHelper::is_external_content($src)) {
                 $src = ImageHelper::sideload_image($src);
+                if ($src === '') {
+                    return '';
+                }
             }
 
             $fileinfo = pathinfo($src);
