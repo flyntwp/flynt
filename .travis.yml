@@ -1,4 +1,5 @@
 language: php
+dist: jammy
 
 sudo: false
 
@@ -14,13 +15,7 @@ cache:
   npm: true
 
 php:
-  # - 5.6
-  # - 7.0
-  # - 7.1
-  # - 7.2
-  # - 7.3
-  – 8.0
-  # - nightly
+  - '8.3'
 
 matrix:
   fast_finish: true
@@ -32,8 +27,8 @@ before_install:
 
 install:
   - composer install
-  - nvm install 18
-  - nvm use 18
+  - nvm install 20
+  - nvm use 20
 
 before_script:
   - npm i
